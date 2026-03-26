@@ -1,0 +1,279 @@
+PORTFOLIO WEBSITE - TEST CASES
+
+Project: Roshini K Portfolio (React + TypeScript + Express)
+Date: 26-03-2026
+
+------------------------------------------------------------
+SECTION A: SETUP AND STARTUP TESTS
+------------------------------------------------------------
+
+TC-001
+Test Name: Install dependencies
+Precondition: Node.js is installed
+Steps:
+1. Open terminal in project folder
+2. Run: npm install
+Expected Result:
+- Installation completes without errors
+- node_modules folder is created
+Status: Pass/Fail
+
+TC-002
+Test Name: Start backend server
+Precondition: Dependencies installed
+Steps:
+1. Run: npm run server
+Expected Result:
+- Console shows backend running message
+- Server listens on http://localhost:3001
+Status: Pass/Fail
+
+TC-003
+Test Name: Start frontend dev server
+Precondition: Dependencies installed
+Steps:
+1. Run: npm run dev
+Expected Result:
+- Vite starts successfully
+- Frontend opens at http://localhost:5173
+Status: Pass/Fail
+
+TC-004
+Test Name: Start both services with one command
+Precondition: Dependencies installed
+Steps:
+1. Run: npm run dev:all
+Expected Result:
+- Backend and frontend both start
+- App loads at http://localhost:5173
+Status: Pass/Fail
+
+------------------------------------------------------------
+SECTION B: UI/FRONTEND FUNCTIONAL TESTS
+------------------------------------------------------------
+
+TC-005
+Test Name: Home page loads
+Precondition: Frontend running
+Steps:
+1. Open http://localhost:5173
+Expected Result:
+- Portfolio page is visible
+- No blank screen
+Status: Pass/Fail
+
+TC-006
+Test Name: Navigation links scroll to sections
+Precondition: App loaded
+Steps:
+1. Click each menu item (Home, Objective, Education, Projects, Skills, Certifications, Contact)
+Expected Result:
+- Page scrolls to selected section
+Status: Pass/Fail
+
+TC-007
+Test Name: Mobile menu toggle works
+Precondition: App loaded
+Steps:
+1. Resize browser to mobile width
+2. Click menu button
+Expected Result:
+- Menu opens and closes properly
+Status: Pass/Fail
+
+TC-008
+Test Name: Typing effect works in hero section
+Precondition: App loaded
+Steps:
+1. Observe subtitle text for 10-15 seconds
+Expected Result:
+- Role text changes with typing animation
+Status: Pass/Fail
+
+TC-009
+Test Name: Stats counter animation
+Precondition: App loaded
+Steps:
+1. Scroll to stats section
+Expected Result:
+- Numbers animate from 0 to target values
+Status: Pass/Fail
+
+TC-010
+Test Name: Responsive layout
+Precondition: App loaded
+Steps:
+1. Test on desktop width
+2. Test on tablet width
+3. Test on mobile width
+Expected Result:
+- Layout adapts without overlap or broken UI
+Status: Pass/Fail
+
+------------------------------------------------------------
+SECTION C: CONTACT FORM TESTS
+------------------------------------------------------------
+
+TC-011
+Test Name: Submit contact form with valid data
+Precondition: Backend running
+Steps:
+1. Go to Contact section
+2. Fill all fields with valid values
+3. Click Send Message
+Expected Result:
+- Success message displayed
+- Data stored in data/contacts.json
+Status: Pass/Fail
+
+TC-012
+Test Name: Submit with empty fields
+Precondition: Backend running
+Steps:
+1. Leave one or more required fields empty
+2. Try submit
+Expected Result:
+- Browser prevents submit OR backend returns validation error
+Status: Pass/Fail
+
+TC-013
+Test Name: Submit with invalid email format
+Precondition: Backend running
+Steps:
+1. Enter invalid email (example: test@invalid)
+2. Submit form
+Expected Result:
+- Error response shown (invalid email format)
+Status: Pass/Fail
+
+TC-014
+Test Name: Backend unavailable on submit
+Precondition: Frontend running, backend stopped
+Steps:
+1. Fill contact form
+2. Click Send Message
+Expected Result:
+- User sees failure message
+- App does not crash
+Status: Pass/Fail
+
+------------------------------------------------------------
+SECTION D: BACKEND API TESTS
+------------------------------------------------------------
+
+TC-015
+Test Name: Health endpoint
+Precondition: Backend running
+Steps:
+1. Open http://localhost:3001/api/health
+Expected Result:
+- Returns JSON with server status
+Status: Pass/Fail
+
+TC-016
+Test Name: Portfolio endpoint
+Precondition: Backend running
+Steps:
+1. Open http://localhost:3001/api/portfolio
+Expected Result:
+- Returns complete portfolio JSON data
+Status: Pass/Fail
+
+TC-017
+Test Name: Education endpoint
+Precondition: Backend running
+Steps:
+1. Open http://localhost:3001/api/education
+Expected Result:
+- Returns education object
+Status: Pass/Fail
+
+TC-018
+Test Name: Stats endpoint
+Precondition: Backend running
+Steps:
+1. Open http://localhost:3001/api/stats
+Expected Result:
+- Returns stats JSON
+Status: Pass/Fail
+
+TC-019
+Test Name: Contacts endpoint
+Precondition: Backend running
+Steps:
+1. Open http://localhost:3001/api/contacts
+Expected Result:
+- Returns contacts array and count
+Status: Pass/Fail
+
+TC-020
+Test Name: Invalid endpoint handling
+Precondition: Backend running
+Steps:
+1. Open http://localhost:3001/api/unknown
+Expected Result:
+- Returns 404 JSON error
+Status: Pass/Fail
+
+------------------------------------------------------------
+SECTION E: BUILD AND PRODUCTION TESTS
+------------------------------------------------------------
+
+TC-021
+Test Name: Type check
+Precondition: Dependencies installed
+Steps:
+1. Run: npm run typecheck
+Expected Result:
+- No TypeScript errors
+Status: Pass/Fail
+
+TC-022
+Test Name: Production build
+Precondition: Dependencies installed
+Steps:
+1. Run: npm run build
+Expected Result:
+- dist folder generated
+- Build completes successfully
+Status: Pass/Fail
+
+TC-023
+Test Name: Serve production build from backend
+Precondition: Build completed
+Steps:
+1. Run: npm start
+2. Open http://localhost:3001
+Expected Result:
+- Portfolio loads from dist
+Status: Pass/Fail
+
+------------------------------------------------------------
+SECTION F: PERFORMANCE AND UX CHECKS
+------------------------------------------------------------
+
+TC-024
+Test Name: Initial load performance
+Precondition: App running
+Steps:
+1. Open app in browser
+2. Observe load behavior
+Expected Result:
+- Page loads within acceptable time
+- No frozen screen
+Status: Pass/Fail
+
+TC-025
+Test Name: Console error check
+Precondition: App running
+Steps:
+1. Open browser developer console
+2. Navigate through sections
+3. Submit form
+Expected Result:
+- No critical JavaScript errors
+Status: Pass/Fail
+
+------------------------------------------------------------
+END OF TEST CASES
+------------------------------------------------------------
